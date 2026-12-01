@@ -64,7 +64,7 @@ export default function ForgetPass({ handlePageType }) {
   // Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
-    loading(true);
+    setLoading(true);
 
     const code = otp.join("");
 

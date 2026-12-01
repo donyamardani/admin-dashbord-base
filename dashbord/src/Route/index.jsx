@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createHashRouter, Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 // ایمپورت صفحات و کامپوننت‌ها
@@ -87,7 +87,7 @@ const AnonymousRoute = ({ children }) => {
   return !isAuthenticatedAdmin ? children : <Navigate to="/dashboard" replace />;
 };
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     path: "/",
     element: <AnonymousRoute><Auth /></AnonymousRoute>
