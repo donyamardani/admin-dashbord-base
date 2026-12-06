@@ -41,7 +41,7 @@ app.use(express.json());
 app.use(morgan("dev"));
 app.use(cors())
 // app.use(limiter)
-app.use('/upload', express.static(`${__dirname}/Public`))
+app.use(express.static(path.join(__dirname, 'Public')))
 app.use(exportValidationData)
 app.use('/api/users',userRouter)
 app.use('/api/auth',authRouter)
