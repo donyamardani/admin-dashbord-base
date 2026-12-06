@@ -47,9 +47,9 @@ In `backend/.env`, set the following values for your local environment. Replace 
 PORT=5001
 DATA_BASE=mongodb://127.0.0.1:27017/product_admin
 JWT_SECRET=replace-with-a-random-local-secret
-SMS_KEY
-SERVER_URL
-FRONT_URL
+SMS_KEY=your_sms_provider_key
+SERVER_URL=for deploy
+FRONT_URL=for deploy
 ```
 
 ```bash
