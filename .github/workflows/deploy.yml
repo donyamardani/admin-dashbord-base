@@ -24,8 +24,8 @@ jobs:
           npm install
           npm run build
         env:
-          VITE_BASE_FILE: https://shopping-site-reaact-project.onrender.com/api/
-          VITE_BASE_URL: https://shopping-site-reaact-project.onrender.com/
+          VITE_BASE_FILE: https://admin-dashbord-base.onrender.com/api/
+          VITE_BASE_URL: https://admin-dashbord-base.onrender.com/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: Client/dist
