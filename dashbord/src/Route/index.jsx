@@ -124,14 +124,14 @@ const router = createHashRouter([
           { path: "update/:id", element: <UpdateProduct /> }
         ]
       },
-      { 
-        path: "user", 
-        element: <User />,
-        children:[
-          { index: true, element: <GetAllUser /> },
-          { path: "update/:id", element: <UpdateUser /> }
-        ]
-      },
+      // { 
+      //   path: "user", 
+      //   element: <User />,
+      //   children:[
+      //     { index: true, element: <GetAllUser /> },
+      //     { path: "update/:id", element: <UpdateUser /> }
+      //   ]
+      // },
     ],
   },
   {
