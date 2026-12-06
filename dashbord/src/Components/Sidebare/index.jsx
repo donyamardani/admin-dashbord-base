@@ -15,7 +15,7 @@ export default function Sidebar({ open, setOpen }) {
     { name: "محصولات", path: "/dashboard/product", icon: <FiBox /> },
     { name: "دسته بندی", path: "/dashboard/category", icon: <FiLayers /> },
     { name: "برند", path: "/dashboard/brand", icon: <FiTag /> },
-    { name: "کاربران", path: "/dashboard/user", icon: <FiUsers /> },
+    // { name: "کاربران", path: "/dashboard/user", icon: <FiUsers /> },
   ];
 
   return (
