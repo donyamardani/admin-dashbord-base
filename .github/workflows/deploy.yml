@@ -23,9 +23,9 @@ jobs:
         run: |
           npm install
           npm run build
-        env:
-          VITE_BASE_FILE: https://admin-dashbord-base.onrender.com/api/
-          VITE_BASE_URL: https://admin-dashbord-base.onrender.com/
+        env:      
+          VITE_BASE_URL: https://admin-dashbord-base.onrender.com/api/
+          VITE_BASE_FILE: https://admin-dashbord-base.onrender.com/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dashbord/dist
