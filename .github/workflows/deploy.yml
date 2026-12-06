@@ -19,15 +19,16 @@ jobs:
         with:
           node-version: 20
       - name: Install and build
-        working-directory: dashbord
+        working-directory: Client
         run: |
           npm install
           npm run build
         env:
-          VITE_API_URL: https://your-app.onrender.com
+          VITE_BASE_API: https://shopping-site-reaact-project.onrender.com/api/
+          VITE_BASE_URL: https://shopping-site-reaact-project.onrender.com/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dashbord/dist
+          path: Client/dist
 
   deploy:
     needs: build
