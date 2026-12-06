@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 20
       - name: Install and build
-        working-directory: Client
+        working-directory: dashbord
         run: |
           npm install
           npm run build
@@ -28,7 +28,7 @@ jobs:
           VITE_BASE_URL: https://admin-dashbord-base.onrender.com/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: Client/dist
+          path: dashbord/dist
 
   deploy:
     needs: build
