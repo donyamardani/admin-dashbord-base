@@ -21,6 +21,7 @@ import CreateProduct from '../Pages/Product/Create';
 import UpdateProduct from '../Pages/Product/Update';
 import GetAllUser from '../Pages/User/GetAll';
 import UpdateUser from '../Pages/User/Update';
+import notify from '../Utils/Notify';
 
 // 🔒 کامپوننت محافظت از مسیرها (لودینگ داخلی)
 const ProtectedRoute = ({ children }) => {
@@ -50,10 +51,13 @@ const ProtectedRoute = ({ children }) => {
   }
 
   const hasValidToken = token && token !== "undefined" && token !== "null";
-  const isAdmin = user?.role === 'admin' || user?.role === 'superAdmin';
+  const isAdmin =user?.role == 'user' || user?.role == 'admin' || user?.role == 'superAdmin';
   const isAuthenticatedAdmin = hasValidToken && isAdmin;
 
-  return isAuthenticatedAdmin ? children : <Navigate to="/" replace />;
+  return isAuthenticatedAdmin ?
+   children :
+   <Navigate to="/" replace /> 
+  notify("error","شما دسترسی به این صفحه ندارید");
 };
 
 // 🔓 کامپوننت صفحات عمومی (لودینگ داخلی)
@@ -80,11 +84,15 @@ const AnonymousRoute = ({ children }) => {
     );
   }
 
+
   const hasValidToken = token && token !== "undefined" && token !== "null";
-  const isAdmin = user?.role === 'admin' || user?.role === 'superAdmin';
+  const isAdmin = user?.role == 'user' || user?.role == 'admin' || user?.role == 'superAdmin';
   const isAuthenticatedAdmin = hasValidToken && isAdmin;
 
-  return !isAuthenticatedAdmin ? children : <Navigate to="/dashboard" replace />;
+  return !isAuthenticatedAdmin ? 
+  children : 
+  <Navigate to="/dashboard" replace />
+  notify("error","شما دسترسی به این صفحه ندارید");
 };
 
 const router = createHashRouter([
